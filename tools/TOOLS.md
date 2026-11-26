@@ -99,7 +99,6 @@ Here are the useful libraries and modules used across all of my Python projects.
 #### Lint
 
 - [checkov](https://github.com/bridgecrewio/checkov) - prevent cloud misconfigurations and find vulnerabilities during build-time in infrastructure as code, container images and open source packages. `Python` `HCL`
-- [gitlint](https://github.com/jorisroovers/gitlint) - linting for your git commit messages. `Python`
 - [isort](https://github.com/PyCQA/isort) - utility to sort imports. `Python`
 - [pyright](https://github.com/microsoft/pyright) - static type checker. `Python`
 - [pyupgrade](https://github.com/asottile/pyupgrade) - automatically upgrade syntax for newer versions of the language. `Python`
@@ -170,6 +169,7 @@ Here are the tools that could be interesting and further enhance the stack.
 - [sphinx](https://www.sphinx-doc.org/en/master) - documentation generator.
 - [pdoc](https://github.com/mitmproxy/pdoc) - API documentation for Python projects. `Python`
 - [pydoc](https://docs.python.org/3/library/pydoc.html) - documentation generator and online help system.
+- [pytesseract](https://github.com/madmaze/pytesseract) - wrapper for Google Tesseract. `Python`
 
 #### Logging
 
@@ -248,6 +248,7 @@ Here are the tools that could be interesting and further enhance the stack.
 - [awesome-python](https://github.com/vinta/awesome-python) - opinionated list of awesome Python frameworks, libraries, software and resources. `Python`
 - [copier-astral](https://github.com/ritwiktiwari/copier-astral) - Python project template with astral's toolchain and more. `Jinja` `Python`
 - [Docker Hardened Images](https://hub.docker.com/hardened-images/catalog?search=python)
+- [impacket](https://github.com/fortra/impacket) - collection of Python classes for working with network protocols. `Python`
 - [moto](https://github.com/getmoto/moto) - easily mock out tests based on AWS infrastructure. `Python`
 - [pillow](https://github.com/python-pillow/Pillow) - Python imaging library. `Python`
 - [streamlit](https://github.com/streamlit/streamlit) - build and share data apps. `Python` `TypeScript`
@@ -257,6 +258,7 @@ Here are the tools that could be interesting and further enhance the stack.
 
 ### Deprecated
 
+- [gitlint](https://github.com/jorisroovers/gitlint) - linting for your git commit messages. `Python` **Reason**: unmaintained project.
 - [mypy](https://github.com/python/mypy) - static typing. **Reason**: using pyright and ty. `Python`
 - [pandas](https://pandas.pydata.org/docs/reference/index.html) - **Reason**: using polars.
 - [pandas-stubs](https://github.com/VirtusLab/pandas-stubs) - **Reason**: using polars.
@@ -273,6 +275,7 @@ Here are the useful pre-commit hooks used across all of my Python projects.
 #### Featured
 
 - [pre-commit-hooks](https://github.com/pre-commit/pre-commit-hooks)
+- [prek - built-in hooks](https://prek.j178.dev/reference/built-in-hooks)
 - [commitizen](https://github.com/commitizen-tools/commitizen) - committing rules for projects, auto bump versions, and changelog generation. `Python`
 - [commitlint](https://github.com/conventional-changelog/commitlint) - lint commit messages. `TypeScript`
 - [gitleaks](https://github.com/gitleaks/gitleaks) - tool for detecting secrets like passwords, API keys, and tokens in git repos. `Go`

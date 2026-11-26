@@ -75,7 +75,7 @@ The application dependencies are managed with [uv](https://docs.astral.sh/uv). Y
 app-name v0.0.0
 ├── cloudevents v2.2.0
 │   ├── deprecation v2.1.0
-│   │   └── packaging v26.0
+│   │   └── packaging v26.3
 │   └── python-dateutil v2.9.0.post0
 │       └── six v1.17.0
 ├── debugpy v1.8.22

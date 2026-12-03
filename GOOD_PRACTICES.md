@@ -55,7 +55,7 @@ Here are the steps you need to follow when starting a new coding project from th
     - 1 `app_name` occurrence
     - 1 `customer-name` occurrence
   - **.pre-commit-config.yaml**
-    - enable commitizen, commitlint and gitlint hooks (disabled by default)
+    - enable commitizen and commitlint hooks (disabled by default)
   - **app-name.code-workspace**
     - rename the file itself replacing `app-name`
     - 1 `Application Name` occurrence

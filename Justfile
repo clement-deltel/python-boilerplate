@@ -299,7 +299,6 @@ update-groups:
     uv sync --upgrade-package rapidocr
     # lint
     uv sync --upgrade-package checkov
-    uv sync --upgrade-package gitlint
     uv sync --upgrade-package isort
     uv sync --upgrade-package pyright
     uv sync --upgrade-package pyupgrade

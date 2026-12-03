@@ -100,13 +100,6 @@ repos:
   #       entry: commitlint --edit
   #       additional_dependencies: ["@commitlint/config-conventional", "@commitlint/format", "conventional-changelog-conventionalcommits@^9"]
 
-  # - repo: https://github.com/jorisroovers/gitlint
-  #   rev:  v0.19.1
-  #   hooks:
-  #   - id: gitlint
-  #     args: [--config, config/.gitlint]
-  #     stages: [commit-msg]
-
   - repo: local
     hooks:
       - id: pre-validate-user-email

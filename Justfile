@@ -263,6 +263,11 @@ check:
 uv-outdated:
     uv pip list --outdated
 
+# Update requirement files
+[group("uv")]
+uv-requirements:
+    uv export --format requirements-txt --no-default-groups --no-emit-project --output-file requirements/requirements.txt --quiet --group cve
+
 # Update uv version in files and self-update uv
 [group("uv")]
 uv-update:
@@ -666,8 +671,8 @@ checkov:
 
 # Run renovate dependency security scan
 [group("renovate")]
-renovate $LOG_FORMAT="json" $LOG_LEVEL="DEBUG" $RENOVATE_TOKEN="dummy":
-    RENOVATE_CONFIG_FILE=~/.config/renovate/config.json renovate --dry-run=full --platform=local 2>&1 | jq -r 'select(.msg | test("vuln|CVE|GHSA"; "i")) | [.time, .msg] | @tsv'
+renovate $LOG_FORMAT="json" $LOG_LEVEL="DEBUG" $RENOVATE_TOKEN="dummy": uv-requirements
+    RENOVATE_CONFIG_FILE=~/.config/renovate/config.json renovate --dry-run=full --platform=local 2>&1 | jq -Rrn '[inputs | fromjson? | .msg? | strings] as $msgs | ($msgs | map(capture("^Setting allowed version (?<fix>.+) to fix vulnerability (?<id>\\S+) in (?<pkg>\\S+) ")?) | map({key: (.pkg + " " + .id), value: .fix}) | from_entries) as $fixes | $msgs | map(capture("^Vulnerability (?<id>\\S+) affects (?<pkg>\\S+) (?<ver>\\S+)$")?) | unique | sort_by(.pkg, .id)[] | [.pkg, .ver, .id, ($fixes[.pkg + " " + .id] // "no fix available")] | @tsv'
 
 # ---------------------------------------------------------------------------- #
 #               ------- Pull Request ------

@@ -7,6 +7,7 @@ Typical usage example:
 """
 
 # Standard Library
+from contextlib import suppress
 from logging import FileHandler, Logger, StreamHandler, getLogger
 from sys import stderr, stdout
 
@@ -110,14 +111,12 @@ class Log:
 
     def open_file(self, file_path: str) -> None:
         """Open the file handler to write log messages to the log file."""
-        try:
+        with suppress(FileNotFoundError):
             if self.file_handler is None:
                 self.file_handler = FileHandler(filename=file_path, mode="a", encoding="utf-8")
                 self.file_handler.setFormatter(self.file_formatter)
                 self.file_handler.setLevel(self.levels["debug"])
                 self._logger.addHandler(self.file_handler)
-        except FileNotFoundError:
-            pass
 
     def open_amqp(self) -> None:
         """Open the AMQP handler to write log messages to RabbitMQ."""

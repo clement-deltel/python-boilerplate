@@ -504,9 +504,8 @@ testpaths = ["test"]
 # https://pypi.org/project/refurb
 
 [tool.refurb]
-ignore = [
-    "FURB107", # use-with-suppress
-]
+python_version = "3.14"
+ignore = []
 
 # ---------------------------------------------------------------------------- #
 #               ------- tool - ruff ------

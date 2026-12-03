@@ -140,12 +140,12 @@ repos:
     hooks:
       - id: pyupgrade
 
-  # refurb - Refurbishing and modernizing Python codebases.
+  # refurb - Refurbishing and modernizing Python codebases
   - repo: https://github.com/dosisod/refurb
     rev: v2.3.1
     hooks:
       - id: refurb
-        args: [--python-version, "3.14"]
+        args: [--config-file, pyproject.toml]
 
   # ruff - Linter & Formatter
   - repo: https://github.com/astral-sh/ruff-pre-commit

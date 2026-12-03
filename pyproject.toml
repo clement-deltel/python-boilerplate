@@ -624,6 +624,9 @@ ignore-var-parameters = true
 [tool.ruff.lint.pylint]
 max-args = 7
 
+[tool.ruff.lint.per-file-ignores]
+"test/**/*.py" = ["S101"]
+
 # ---------------------------------------------------------------------------- #
 #               ------- tool - ty ------
 # ---------------------------------------------------------------------------- #
@@ -649,7 +652,7 @@ output-format = "full"
 
 [tool.ty.rules]
 # https://github.com/astral-sh/ruff/blob/main/crates/ty/docs/rules.md
-index-out-of-bounds = "ignore"
+missing-attribute = "ignore"
 
 # ---------------------------------------------------------------------------- #
 #               ------- tool - typos ------

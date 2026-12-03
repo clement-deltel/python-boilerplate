@@ -13,7 +13,7 @@
 !docker/healthcheck.py
 
 # Python
-!src/**/*.py
+!src/**/*
 !pyproject.toml
 !uv.lock
 

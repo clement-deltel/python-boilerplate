@@ -378,6 +378,8 @@ get-tag:
 # Build Docker image. Targets: builder, distroless, dhi. Tag suffixes: -builder, -distroless, -dhi
 [group("docker"), arg("target", pattern='^(production|builder|distroless|dhi)$'), arg("tag_suffix", pattern='^(-builder|-distroless|-dhi)?$')]
 build-image target="production" tag_suffix="" $DOCKER_CONTENT_TRUST="1": clean
+    docker pull ghcr.io/astral-sh/uv:{{ uv_app_version }}-{{ uv_type }}
+    docker pull docker.io/library/debian:{{ uv_type }}
     docker build --build-arg PYTHON_VERSION={{ python_version }} --build-arg UV_VERSION={{ uv_app_version }} --file docker/Dockerfile --tag {{ name }}:{{ image_tag }}{{ tag_suffix }} --target {{ target }} .
 
 # Pull Docker image
@@ -523,6 +525,11 @@ hook-install:
 [group("hooks")]
 hook-run:
     prek run --all-files
+
+# Check pre-commit hooks update availability
+[group("hooks")]
+hook-check:
+    prek update --check
 
 # Update pre-commit hooks and stage config
 [group("hooks")]

@@ -309,6 +309,6 @@ __snapshot__
 # ---------------------------------------------------------------------------- #
 
 # Local directories used for testing purposes (ignore symlinks as well)
-input
+input/*
 log
-output
+output/*

@@ -282,41 +282,12 @@ uv-update:
 # Update all dependency groups
 [group("dependencies")]
 update-groups:
-    # dev
-    uv sync --upgrade-package commitizen
-    uv sync --upgrade-package howdoi
-    uv sync --upgrade-package prek
-    uv sync --upgrade-package pyscn
-    uv sync --upgrade-package snakeviz
-    # doc
-    uv sync --upgrade-package csv2md
-    uv sync --upgrade-package interrogate
-    uv sync --upgrade-package markitdown[docx,pdf]
-    uv sync --upgrade-package markitdown-ocr
-    uv sync --upgrade-package onnxruntime
-    uv sync --upgrade-package pymupdf
-    uv sync --upgrade-package python-docx
-    uv sync --upgrade-package rapidocr
-    # lint
-    uv sync --upgrade-package checkov
-    uv sync --upgrade-package isort
-    uv sync --upgrade-package pyright
-    uv sync --upgrade-package pyupgrade
-    uv sync --upgrade-package refurb
-    uv sync --upgrade-package ruff
-    uv sync --upgrade-package ty
-    uv sync --upgrade-package yamllint
-    # observability
-    uv sync --upgrade-package opentelemetry-distro
-    # test
-    uv sync --upgrade-package coverage
-    uv sync --upgrade-package pytest
-    uv sync --upgrade-package pytest-mock
-    uv sync --upgrade-package pytest-sugar
-    uv sync --upgrade-package pytest-xdist
-    # typing
-    # uv sync --upgrade-package pandas-stubs
-    uv sync --upgrade-package types-requests
+    uv sync --upgrade-group dev
+    uv sync --upgrade-group doc
+    uv sync --upgrade-group lint
+    uv sync --upgrade-group observability
+    uv sync --upgrade-group test
+    uv sync --upgrade-group typing
     git add uv.lock
 
 # Update all dependency groups as well as pre-commit hooks

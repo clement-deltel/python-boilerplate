@@ -85,7 +85,7 @@ repos:
   #               ------- Version Control ------
   # -------------------------------------------------------------------------- #
   # - repo: https://github.com/commitizen-tools/commitizen
-  #   rev: v4.19.2
+  #   rev: v4.19.3
   #   hooks:
   #     # - id: commitizen
   #     #   stages: [commit-msg]
@@ -159,14 +159,14 @@ repos:
 
   # uv - Dependency Management
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.6
+    rev: 0.13.10
     hooks:
       - id: uv-lock
       - id: uv-export
         args: [--no-default-groups, --no-emit-project]
 
   - repo: https://github.com/tsvikas/sync-with-uv
-    rev: v0.6.0
+    rev: v0.7.0
     hooks:
       - id: sync-with-uv
 
@@ -275,6 +275,6 @@ repos:
         args: ["--config", "pyproject.toml", "--configPointer", "/tool/markdownlint-cli2"]
 
   - repo: https://github.com/crate-ci/typos
-    rev: v1.51.1
+    rev: v1.52.2
     hooks:
       - id: typos

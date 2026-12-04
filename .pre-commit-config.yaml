@@ -85,7 +85,7 @@ repos:
   #               ------- Version Control ------
   # -------------------------------------------------------------------------- #
   # - repo: https://github.com/commitizen-tools/commitizen
-  #   rev: v4.19.3
+  #   rev: v4.19.4
   #   hooks:
   #     # - id: commitizen
   #     #   stages: [commit-msg]
@@ -150,9 +150,15 @@ repos:
       - id: ruff-format
         types_or: [python, pyi]
 
+  # ty - Type Checker
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.1.0
+    hooks:
+      - id: ty
+
   # uv - Dependency Management
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.12
     hooks:
       - id: uv-lock
       - id: uv-export

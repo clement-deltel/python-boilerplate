@@ -138,10 +138,10 @@ class Oracle:
             tns_path = self.config.tns_path
             tns_file_path = tns_path.joinpath("tnsnames.ora")
 
-            if not tns_path.is_dir:
+            if not tns_path.is_dir():
                 message = f"No such file or directory: {tns_path}"
                 raise FileNotFoundError(message)
-            if not tns_file_path.is_file:
+            if not tns_file_path.is_file():
                 message = f"No such file or directory: {tns_file_path}"
                 raise FileNotFoundError(message)
 

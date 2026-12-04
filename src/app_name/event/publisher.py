@@ -127,7 +127,13 @@ class AMQPPublisher:
             bool: True if connected and channel is open, False otherwise.
         """
         with self._lock:
-            return self._is_connected and self._connection and not self._connection.is_closed and self._channel and not self._channel.is_closed
+            return (
+                self._is_connected
+                and self._connection is not None
+                and not self._connection.is_closed
+                and self._channel is not None
+                and not self._channel.is_closed
+            )
 
     def _close_connection(self) -> None:
         """Close the RabbitMQ connection and channel safely."""
@@ -170,7 +176,7 @@ class AMQPPublisher:
         try:
             with self._lock:
                 # Double-check connection after acquiring lock
-                if not self.is_connected() and not self.connect():
+                if (not self.is_connected() and not self.connect()) or self._channel is None:
                     return False
 
                 # Publish message

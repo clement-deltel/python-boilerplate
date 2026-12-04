@@ -27,23 +27,60 @@ def to_bool(variable: str) -> bool:
     return variable.casefold() in {"true", "t", "1"}
 
 
-def to_int(variable: str) -> int:
-    """Ensure that environment variable is a integer.
+_RAISE = object()
+
+
+def to_float(value: str, default: Any = _RAISE) -> Any:
+    """Convert a string to a finite float.
 
     Args:
-        variable (str): environment variable string value.
+        value (str): string value.
+        default (Any, optional): value returned if the conversion fails. Raise an exception if not given.
 
     Returns:
-        int: environment variable integer value.
+        Any: float value, or default if the conversion fails.
 
     Raises:
-        Exception: if the conversion to int fails.
+        Exception: if the conversion fails and no default is given.
     """
     try:
-        return int(variable)
-    except ValueError as err:
-        print(f"ValueError: {variable} cast to int failed")
-        raise Exception from err
+        number = float(value)
+    except ValueError:
+        number = None
+
+    # NaN is the only value not equal to itself
+    if number is None or abs(number) == float("inf") or number != number:  # noqa: PLR0124
+        if default is not _RAISE:
+            return default
+        print(f"ValueError: {value} cast to float failed")
+        message = f"Invalid float value: '{value}'"
+        raise Exception(message)
+
+    return number
+
+
+def to_int(value: str, default: Any = _RAISE) -> Any:
+    """Convert a string to an integer, accepting integral floats such as "10.0".
+
+    Args:
+        value (str): string value.
+        default (Any, optional): value returned if the conversion fails. Raise an exception if not given.
+
+    Returns:
+        Any: integer value, or default if the conversion fails.
+
+    Raises:
+        Exception: if the conversion fails and no default is given.
+    """
+    number = to_float(value, default=None)
+    if number is None or not number.is_integer():
+        if default is not _RAISE:
+            return default
+        print(f"ValueError: {value} cast to int failed")
+        message = f"Invalid integer value: '{value}'"
+        raise Exception(message)
+
+    return int(number)
 
 
 # ---------------------------------------------------------------------------- #

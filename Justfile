@@ -55,14 +55,14 @@ init:
 [linux]
 init-dev:
     uv sync --frozen
-    uv run pre-commit install --install-hooks
+    uv run prek install --prepare-hooks
     source .venv/bin/activate
 
 # Initialize environment as a tester
 [group("initialization")]
 [linux]
 init-test:
-    uv sync --frozen --group test --no-default-groups
+    uv sync --frozen --no-default-groups --group cve --group test
     source .venv/bin/activate
 
 # Initialize environment as a new application
@@ -86,7 +86,7 @@ init:
 [windows]
 init-dev:
     uv venv --python {{ python_version }}
-    uv pip install --group dev --group lint --editable .
+    uv pip install --group cve --group dev --group doc --group lint --group typing --editable .
     .venv/Scripts/activate
 
 # Initialize environment when there is a proxy enabled
@@ -336,21 +336,11 @@ test-dockerignore:
 # ---------------------------------------------------------------------------- #
 #               ------- Docker ------
 # ---------------------------------------------------------------------------- #
-# just build-image
-# just build-image builder -builder
-# just build-image dhi -dhi
 
 # Get Docker image tag
 [group("docker")]
 get-tag:
     @echo "export IMAGE_TAG={{ image_tag }}"
-
-# Build Docker image. Targets: builder, distroless, dhi. Tag suffixes: -builder, -distroless, -dhi
-[group("docker"), arg("target", pattern='^(production|builder|distroless|dhi)$'), arg("tag_suffix", pattern='^(-builder|-distroless|-dhi)?$')]
-build-image target="production" tag_suffix="" $DOCKER_CONTENT_TRUST="1": clean
-    docker pull ghcr.io/astral-sh/uv:{{ uv_app_version }}-{{ uv_type }}
-    docker pull docker.io/library/debian:{{ uv_type }}
-    docker build --build-arg PYTHON_VERSION={{ python_version }} --build-arg UV_VERSION={{ uv_app_version }} --file docker/Dockerfile --tag {{ name }}:{{ image_tag }}{{ tag_suffix }} --target {{ target }} .
 
 # Pull Docker image
 [group("docker")]
@@ -373,13 +363,22 @@ run-healthcheck:
     docker exec {{ name }} python healthcheck.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Create ------
+#               ------- Docker Build ------
 # ---------------------------------------------------------------------------- #
+# just build-image
+# just build-image builder -builder
+# just build-image dhi -dhi
 
-# Create Docker production container
-[group("docker")]
-create-container:
-    docker create --env-file .env --name {{ name }} {{ name }}:{{ image_tag }}
+# Pull base images
+[group("docker-build")]
+pull-base-images:
+    docker pull ghcr.io/astral-sh/uv:{{ uv_app_version }}-{{ uv_type }}
+    docker pull docker.io/library/debian:{{ uv_type }}
+
+# Build Docker image. Targets: builder, distroless, dhi. Tag suffixes: -builder, -distroless, -dhi
+[group("docker-build"), arg("target", pattern='^(production|builder|distroless|dhi)$'), arg("tag_suffix", pattern='^(-builder|-distroless|-dhi)?$')]
+build-image target="production" tag_suffix="" $DOCKER_CONTENT_TRUST="1": clean pull-base-images
+    docker build --build-arg PYTHON_VERSION={{ python_version }} --build-arg UV_VERSION={{ uv_app_version }} --file docker/Dockerfile --tag {{ name }}:{{ image_tag }}{{ tag_suffix }} --target {{ target }} .
 
 # ---------------------------------------------------------------------------- #
 #               ------- Docker Run ------
@@ -387,6 +386,11 @@ create-container:
 # just run-container
 # just run-container --detach
 # just run-container --tag-suffix -dhi
+
+# Create Docker production container
+[group("docker-run")]
+create-container:
+    docker create --env-file .env --name {{ name }} {{ name }}:{{ image_tag }}
 
 # Run Docker container. Tag suffixes: -builder, -distroless, -dhi
 [group("docker-run"), arg("tag_suffix", long="tag-suffix", pattern='^(-builder|-distroless|-dhi)?$')]

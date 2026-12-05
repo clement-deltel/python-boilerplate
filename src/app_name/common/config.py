@@ -108,6 +108,7 @@ class Config:
 
         # Application
         self.app = AppConfig(name, run_date)
+        self.database = DatabaseConfig()
 
     def get_config_class(self, class_name: str, default: Any) -> Any:
         """Get class.
@@ -185,7 +186,7 @@ class AppConfig:
             Path: file path.
 
         Raises:
-            FileNotFoundError: if the file does not exist.
+            FileNotFoundError: if the file or directory does not exist.
         """
         if root_path is None:
             root_path = self.config_path

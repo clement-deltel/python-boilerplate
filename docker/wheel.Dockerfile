@@ -10,7 +10,7 @@ ARG UV_TYPE=trixie-slim
 ARG DEBIAN_VERSION=trixie-slim
 
 # ---------------------------------------------------------------------------- #
-#               ------- Build Application ------
+#              ------ Build Application ------
 # ---------------------------------------------------------------------------- #
 FROM ghcr.io/astral-sh/uv:${UV_VERSION}-${UV_TYPE} AS builder
 
@@ -46,7 +46,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv build --cache-dir /root/.cache/uv --wheel
 
 # ---------------------------------------------------------------------------- #
-#               ------- Run Application ------
+#              ------ Run Application ------
 # ---------------------------------------------------------------------------- #
 FROM docker.io/library/debian:${DEBIAN_VERSION} AS runtime
 

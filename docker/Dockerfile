@@ -17,12 +17,12 @@ ARG DHI_DEBIAN_VERSION=13
 ARG DHI_PYTHON_VERSION=3.14.10
 
 # ---------------------------------------------------------------------------- #
-#               ------- UV Binary ------
+#              ------ UV Binary ------
 # ---------------------------------------------------------------------------- #
 FROM ghcr.io/astral-sh/uv:${UV_VERSION}-${UV_TYPE} AS uv
 
 # ---------------------------------------------------------------------------- #
-#               ------- Build Application ------
+#              ------ Build Application ------
 # ---------------------------------------------------------------------------- #
 FROM ghcr.io/astral-sh/uv:${UV_VERSION}-${UV_TYPE} AS builder
 
@@ -61,7 +61,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-default-groups --no-editable
 
 # ---------------------------------------------------------------------------- #
-#               ------- Production Application ------
+#              ------ Production Application ------
 # ---------------------------------------------------------------------------- #
 FROM docker.io/library/debian:${DEBIAN_VERSION} AS production
 
@@ -108,7 +108,7 @@ ENTRYPOINT ["app-name"]
 EXPOSE 5678
 
 # ---------------------------------------------------------------------------- #
-#               ------- Distroless Application ------
+#              ------ Distroless Application ------
 # ---------------------------------------------------------------------------- #
 FROM gcr.io/distroless/python3-debian${DISTROLESS_DEBIAN_VERSION}:nonroot AS distroless
 
@@ -145,7 +145,7 @@ ENTRYPOINT ["app-name"]
 EXPOSE 5678
 
 # ---------------------------------------------------------------------------- #
-#               ------- Build Application - DHI ------
+#              ------ Build Application - DHI ------
 # ---------------------------------------------------------------------------- #
 FROM dhi.io/python:${DHI_PYTHON_VERSION}-debian${DHI_DEBIAN_VERSION}-dev AS builder-dhi
 
@@ -176,7 +176,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --group cve --no-default-groups --no-editable
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Hardened Application ------
+#              ------ Docker Hardened Application ------
 # ---------------------------------------------------------------------------- #
 FROM dhi.io/python:${DHI_PYTHON_VERSION}-debian${DHI_DEBIAN_VERSION} AS dhi
 

@@ -235,7 +235,7 @@ def is_path_windows(path_str: str) -> bool:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- System ------
+#              ------ System ------
 # ---------------------------------------------------------------------------- #
 def to_path(path: str | Path, mapping: bool = False, exists: bool = True) -> Path:
     """Translate path to native system format with optional mapping.
@@ -269,7 +269,7 @@ def to_pure_path(path: str | Path, mapping: bool = False, exists: bool = True) -
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Linux ------
+#              ------ Linux ------
 # ---------------------------------------------------------------------------- #
 def to_posix(path: str | Path, mapping: bool = True, exists: bool = False) -> Path:
     """Translate a path to Posix format.
@@ -300,7 +300,7 @@ def to_pure_posix(path: str | Path, mapping: bool = True, exists: bool = False) 
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Windows ------
+#              ------ Windows ------
 # ---------------------------------------------------------------------------- #
 def to_windows(path: str | Path, mapping: bool = True, exists: bool = False) -> Path:
     """Translate a path to Windows format.
@@ -331,7 +331,7 @@ def to_pure_windows(path: str | Path, mapping: bool = True, exists: bool = False
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- URI ------
+#              ------ URI ------
 # ---------------------------------------------------------------------------- #
 def to_uri(path: str | Path, mapping: bool = True, exists: bool = False, target: str = "auto") -> str:
     """Translate path to corresponding URI.

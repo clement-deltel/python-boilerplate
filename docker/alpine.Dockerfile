@@ -5,7 +5,7 @@ ARG ALPINE_VERSION=3.21
 ARG UV_VERSION=0.13.12
 
 # ---------------------------------------------------------------------------- #
-#               ------- Build Application ------
+#              ------ Build Application ------
 # ---------------------------------------------------------------------------- #
 FROM ghcr.io/astral-sh/uv:${UV_VERSION}-alpine${ALPINE_VERSION} AS builder
 
@@ -46,7 +46,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-default-groups --no-editable
 
 # ---------------------------------------------------------------------------- #
-#               ------- Run Application ------
+#              ------ Run Application ------
 # ---------------------------------------------------------------------------- #
 FROM docker.io/library/alpine:${ALPINE_VERSION} AS runtime
 

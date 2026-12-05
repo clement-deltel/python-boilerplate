@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------- #
-#               ------- VARIABLES ------
+#              ------ VARIABLES ------
 # ---------------------------------------------------------------------------- #
 
 # User defined
@@ -24,7 +24,7 @@ PYTHON_NO_PATCH_NO_DOT_TARGET_VERSION:=$(shell echo ${PYTHON_NO_PATCH_TARGET_VER
 UV_VERSION:=$(shell uv self version | sed 's/uv //')
 
 # ---------------------------------------------------------------------------- #
-#               ------- Initialization ------
+#              ------ Initialization ------
 # ---------------------------------------------------------------------------- #
 pre-requisites:
 	curl -fLSs https://astral.sh/uv/install.sh | sh
@@ -61,7 +61,7 @@ init-windows-dev:
 	uv pip install --group dev --group lint
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pyenv ------
+#              ------ Pyenv ------
 # ---------------------------------------------------------------------------- #
 pyenv-init:
 	pyenv install ${PYTHON_VERSION}
@@ -73,7 +73,7 @@ pyenv-activate:
 	pyenv local ${PYTHON_VERSION}_${CUSTOMER}_${APP_NAME}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Python version ------
+#              ------ Python version ------
 # ---------------------------------------------------------------------------- #
 bump-dockerfile:
 	sed -i "s/${PYTHON_VERSION}/${PYTHON_TARGET_VERSION}/g" docker/Dockerfile
@@ -101,7 +101,7 @@ python-bump-patch: bump-dockerfile bump-python
 python-bump-minor: bump-dockerfile bump-pre-commit bump-pyproject bump-python
 
 # ---------------------------------------------------------------------------- #
-#               ------- Uv ------
+#              ------ Uv ------
 # ---------------------------------------------------------------------------- #
 uv-check-update:
 	uv self update --dry-run
@@ -117,7 +117,7 @@ uv-update:
 	uv self update
 
 # ---------------------------------------------------------------------------- #
-#               ------- Requirements ------
+#              ------ Requirements ------
 # ---------------------------------------------------------------------------- #
 requirement:
 	uv export --format requirements-txt --no-default-groups --no-emit-project --output-file requirements/requirements.txt
@@ -134,7 +134,7 @@ requirement-all:
 	uv export --format requirements-txt --no-default-groups --no-emit-project --output-file requirements/requirements-test.txt --group test
 
 # ---------------------------------------------------------------------------- #
-#               ------- Run ------
+#              ------ Run ------
 # ---------------------------------------------------------------------------- #
 run:
 	${APP_NAME_SNAKE}
@@ -149,7 +149,7 @@ run-uv:
 	uv run ${APP_NAME_SNAKE}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Debug ------
+#              ------ Debug ------
 # ---------------------------------------------------------------------------- #
 debug-module:
 	python -m pdb -m ${APP_NAME_SNAKE}.main
@@ -161,7 +161,7 @@ debug-venv-program:
 	python -m pdb .venv/lib/python3.11/site-packages/${APP_NAME_SNAKE}/main.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Test ------
+#              ------ Test ------
 # ---------------------------------------------------------------------------- #
 test:
 	python -m pytest --color=yes --durations=5 --verbose --config-file=test/pytest.ini test/
@@ -171,7 +171,7 @@ coverage:
 	coverage report --show-missing
 
 # ---------------------------------------------------------------------------- #
-#               ------- Telemetry ------
+#              ------ Telemetry ------
 # ---------------------------------------------------------------------------- #
 init-telemetry:
 	uv run opentelemetry-bootstrap -a requirements | uv pip install --requirement -
@@ -185,7 +185,7 @@ run-telemetry: init-telemetry
 	python src/${APP_NAME_SNAKE}/main.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pre-commit Hooks ------
+#              ------ Pre-commit Hooks ------
 # ---------------------------------------------------------------------------- #
 hook-install:
 	prek install --install-hooks
@@ -198,13 +198,13 @@ hook-update:
 	git add .pre-commit-config.yaml
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pyscn ------
+#              ------ Pyscn ------
 # ---------------------------------------------------------------------------- #
 pyscn-run:
 	pyscn analyze src/
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker ------
+#              ------ Docker ------
 # ---------------------------------------------------------------------------- #
 get-tag:
 	echo "export IMAGE_TAG=${IMAGE_TAG}"
@@ -219,7 +219,7 @@ run-healthcheck:
 	docker exec ${APP_NAME} python healthcheck.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Build ------
+#              ------ Docker Build ------
 # ---------------------------------------------------------------------------- #
 build-builder-image: clean
 	export DOCKER_CONTENT_TRUST=1
@@ -234,7 +234,7 @@ build-image: clean
 	docker build --build-arg PYTHON_VERSION=${PYTHON_VERSION} --build-arg UV_VERSION=${UV_VERSION} --file docker/Dockerfile --tag ${APP_NAME}:${IMAGE_TAG} --target production .
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Compose ------
+#              ------ Docker Compose ------
 # ---------------------------------------------------------------------------- #
 compose-up:
 	export IMAGE_TAG=${IMAGE_TAG}
@@ -245,13 +245,13 @@ compose-down:
 	docker compose -f docker/compose.yaml down -v
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Create ------
+#              ------ Docker Create ------
 # ---------------------------------------------------------------------------- #
 create-container:
 	docker create --env-file .env --name ${APP_NAME} ${APP_NAME}:${IMAGE_TAG}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Run ------
+#              ------ Docker Run ------
 # ---------------------------------------------------------------------------- #
 run-dev-container:
 	docker run --env-file .env --name ${APP_NAME} --rm  ${APP_NAME}:${IMAGE_TAG}-dev
@@ -263,7 +263,7 @@ run-container-detach:
 	docker run --detach --env-file .env --name ${APP_NAME} --rm ${APP_NAME}:${IMAGE_TAG}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Run Debug ------
+#              ------ Docker Run Debug ------
 # ---------------------------------------------------------------------------- #
 run-container-pdb:
 	docker run --entrypoint python --env-file .env --interactive --name ${APP_NAME}-debug --rm  --tty ${APP_NAME}:${IMAGE_TAG} -m pdb -m ${APP_NAME_SNAKE}.main
@@ -272,7 +272,7 @@ run-container-debugpy:
 	docker run --env DEBUGPY=true --env-file .env --name ${APP_NAME}-debug --publish 5678:5678 --rm --volume $(shell pwd)/src:/app/src ${APP_NAME}:${IMAGE_TAG}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Dive ------
+#              ------ Dive ------
 # ---------------------------------------------------------------------------- #
 dive-image:
 	dive ${APP_NAME}:${IMAGE_TAG}
@@ -281,7 +281,7 @@ dive-image-ci:
 	CI=true dive ${APP_NAME}:${IMAGE_TAG}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Grype ------
+#              ------ Grype ------
 # ---------------------------------------------------------------------------- #
 grype-repo:
 	grype .
@@ -299,7 +299,7 @@ grype-update:
 	grype db update
 
 # ---------------------------------------------------------------------------- #
-#               ------- Trivy ------
+#              ------ Trivy ------
 # ---------------------------------------------------------------------------- #
 trivy-clean:
 	trivy clean --all
@@ -317,7 +317,7 @@ trivy-image:
 	trivy image --image-config-scanners misconfig,secret --misconfig-scanners dockerfile,helm,kubernetes --scanners misconfig,secret,vuln ${APP_NAME}:${IMAGE_TAG}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Dockle ------
+#              ------ Dockle ------
 # ---------------------------------------------------------------------------- #
 dockle-image-security:
 	dockle ${APP_NAME}:${IMAGE_TAG}
@@ -326,13 +326,13 @@ dockle-builder-image-security:
 	dockle ${APP_NAME}:${IMAGE_TAG}-builder
 
 # ---------------------------------------------------------------------------- #
-#               ------- Checkov ------
+#              ------ Checkov ------
 # ---------------------------------------------------------------------------- #
 checkov:
 	checkov --config-file checkov.yaml
 
 # ---------------------------------------------------------------------------- #
-#               ------- Kubernetes ------
+#              ------ Kubernetes ------
 # ---------------------------------------------------------------------------- #
 pod-pdb:
 	kubectl run ${APP_NAME}-debug --image=${APP_NAME}:${IMAGE_TAG} --attach --restart=Never --stdin --tty --command -- python -m pdb -m ${APP_NAME_SNAKE}.main
@@ -348,13 +348,13 @@ job-delete:
 	kubectl delete job ${APP_NAME}-debug --force --namespace custom-devs
 
 # ---------------------------------------------------------------------------- #
-#               ------- Helm ------
+#              ------ Helm ------
 # ---------------------------------------------------------------------------- #
 helm-test:
 	helm unittest -o helm_chart/tests/helm_unittest_results.xml -t JUnit -v helm_chart/values.yaml helm_chart/
 
 # ---------------------------------------------------------------------------- #
-#               ------- Other ------
+#              ------ Other ------
 # ---------------------------------------------------------------------------- #
 clean:
 	find . -type f -name '*.py[cod]' | xargs rm -rf

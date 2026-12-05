@@ -84,7 +84,7 @@ def to_int(value: str, default: Any = _RAISE) -> Any:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Config ------
+#              ------ Config ------
 # ---------------------------------------------------------------------------- #
 class Config:
     """Class specifying attributes and methods related to the configuration."""
@@ -145,7 +145,7 @@ class Config:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Application Config ------
+#              ------ Application Config ------
 # ---------------------------------------------------------------------------- #
 class AppConfig:
     """Class specifying attributes and methods related to the application configuration."""
@@ -204,7 +204,7 @@ class AppConfig:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Database Config ------
+#              ------ Database Config ------
 # ---------------------------------------------------------------------------- #
 class DatabaseConfig:
     """Class specifying attributes and methods related to the database configuration."""
@@ -244,7 +244,7 @@ class DatabaseConfig:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Log Config ------
+#              ------ Log Config ------
 # ---------------------------------------------------------------------------- #
 class LogConfig:
     """Class specifying attributes and methods related to the log configuration."""
@@ -287,7 +287,7 @@ class LogConfig:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- AMQP Config ------
+#              ------ AMQP Config ------
 # ---------------------------------------------------------------------------- #
 class AMQPConfig:
     """Class specifying attributes and methods related to the AMQP protocol."""
@@ -323,7 +323,7 @@ class AMQPConfig:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- CloudEvents Config ------
+#              ------ CloudEvents Config ------
 # ---------------------------------------------------------------------------- #
 class CloudEventsConfig:
     """Class specifying attributes and methods related to the CloudEvents specification."""
@@ -339,7 +339,7 @@ class CloudEventsConfig:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Debug Config ------
+#              ------ Debug Config ------
 # ---------------------------------------------------------------------------- #
 class DebugConfig:
     """Class specifying attributes and methods related to application debugging using debugpy."""
@@ -354,7 +354,7 @@ class DebugConfig:
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Development Config ------
+#              ------ Development Config ------
 # ---------------------------------------------------------------------------- #
 class DevConfig(Config):
     """Class specifying attributes and methods related to the development environment configuration."""
@@ -369,7 +369,7 @@ class DevConfig(Config):
 
 
 # ---------------------------------------------------------------------------- #
-#               ------- Production Config ------
+#              ------ Production Config ------
 # ---------------------------------------------------------------------------- #
 class ProdConfig(Config):
     """Class specifying attributes and methods related to the production environment configuration."""

@@ -15,7 +15,7 @@ list:
     just --list --unsorted
 
 # ---------------------------------------------------------------------------- #
-#               ------- VARIABLES ------
+#              ------ VARIABLES ------
 # ---------------------------------------------------------------------------- #
 # User defined
 
@@ -32,7 +32,7 @@ image_tag := `cz version --project`
 uv_version := `uv self version --short`
 
 # ---------------------------------------------------------------------------- #
-#               ------- Initialization ------
+#              ------ Initialization ------
 # ---------------------------------------------------------------------------- #
 
 # Install application pre-requisites
@@ -98,7 +98,7 @@ init-proxy:
     .venv/Scripts/activate
 
 # ---------------------------------------------------------------------------- #
-#               ------- Run ------
+#              ------ Run ------
 # ---------------------------------------------------------------------------- #
 
 # Run application
@@ -122,7 +122,7 @@ run-uv:
     uv run {{ name }}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Debug ------
+#              ------ Debug ------
 # ---------------------------------------------------------------------------- #
 
 # Run application in debug mode with pdb
@@ -141,7 +141,7 @@ debug-program-venv:
     PYTHON_SHORT_VERSION=`uv run -qq python --version | sed 's/Python //' | cut -d. -f1-2` && python -m pdb .venv/lib/python${PYTHON_SHORT_VERSION}/site-packages/{{ name_snake }}/main.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Test ------
+#              ------ Test ------
 # ---------------------------------------------------------------------------- #
 # https://docs.pytest.org/en/stable/reference/reference.html
 # https://pytest-xdist.readthedocs.io/en/stable/index.html
@@ -164,7 +164,7 @@ coverage:
     coverage report --show-missing
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pyenv ------
+#              ------ Pyenv ------
 # ---------------------------------------------------------------------------- #
 
 # Install Python version using pyenv
@@ -200,7 +200,7 @@ update-symlinks target="3.14.10":
 init-activate: init-dev activate
 
 # ---------------------------------------------------------------------------- #
-#               ------- Python ------
+#              ------ Python ------
 # ---------------------------------------------------------------------------- #
 # just update-patch 3.14.10
 # just update-minor 3.15.0
@@ -244,7 +244,7 @@ update-patch source="3.14.10" target="3.14.10": (update-venv source target) (pye
 update-minor source="3.14.10" target="3.15.0": (update-files source target) (update-venv source target) (pyenv-install target) (update-symlinks target)
 
 # ---------------------------------------------------------------------------- #
-#               ------- Uv ------
+#              ------ Uv ------
 # ---------------------------------------------------------------------------- #
 # https://docs.astral.sh/uv
 
@@ -276,7 +276,7 @@ uv-update:
     git add docker/Dockerfile docker/alpine.Dockerfile docker/wheel.Dockerfile .pre-commit-config.yaml Justfile pyproject.toml
 
 # ---------------------------------------------------------------------------- #
-#               ------- Dependencies ------
+#              ------ Dependencies ------
 # ---------------------------------------------------------------------------- #
 
 # Update all dependency groups
@@ -295,7 +295,7 @@ update-groups:
 update: update-groups uv-update hook-update
 
 # ---------------------------------------------------------------------------- #
-#               ------- Clean ------
+#              ------ Clean ------
 # ---------------------------------------------------------------------------- #
 
 # Clean Python cache files and directories
@@ -324,7 +324,7 @@ git-prune:
     git gc --prune=now --aggressive
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Ignore ------
+#              ------ Docker Ignore ------
 # ---------------------------------------------------------------------------- #
 
 # Test .dockerignore using an alpine image
@@ -334,7 +334,7 @@ test-dockerignore:
     echo -e "FROM alpine\nCOPY . /context\nRUN find /context -type f" | docker build --progress=plain --no-cache -f - .
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker ------
+#              ------ Docker ------
 # ---------------------------------------------------------------------------- #
 
 # Get Docker image tag
@@ -363,7 +363,7 @@ run-healthcheck:
     docker exec {{ name }} python healthcheck.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Build ------
+#              ------ Docker Build ------
 # ---------------------------------------------------------------------------- #
 # just build-image
 # just build-image builder -builder
@@ -381,7 +381,7 @@ build-image target="production" tag_suffix="" $DOCKER_CONTENT_TRUST="1": clean p
     docker build --build-arg PYTHON_VERSION={{ python_version }} --build-arg UV_VERSION={{ uv_app_version }} --file docker/Dockerfile --tag {{ name }}:{{ image_tag }}{{ tag_suffix }} --target {{ target }} .
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Run ------
+#              ------ Docker Run ------
 # ---------------------------------------------------------------------------- #
 # just run-container
 # just run-container --detach
@@ -398,7 +398,7 @@ run-container detach="" tag_suffix="":
     docker run {{ detach }} --env-file .env --name {{ name }} --rm  --volume /mnt/naos_share/{{ customer }}/{{ name }}:/mnt/naos_share/{{ customer }}/{{ name }} {{ name }}:{{ image_tag }}{{ tag_suffix }}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Run Debug ------
+#              ------ Docker Run Debug ------
 # ---------------------------------------------------------------------------- #
 
 # Run Docker production container in debug mode with pdb
@@ -412,7 +412,7 @@ run-container-debugpy:
     docker run --env DEBUGPY=true --env-file .env --name {{ name }}-debug --publish 5678:5678 --rm --volume `pwd`/src:/app/src --volume /mnt/naos_share/{{ customer }}/{{ name }}:/mnt/naos_share/{{ customer }}/{{ name }} {{ name }}:{{ image_tag }}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Docker Compose ------
+#              ------ Docker Compose ------
 # ---------------------------------------------------------------------------- #
 
 # Build Docker Compose services
@@ -431,7 +431,7 @@ compose-down $IMAGE_TAG=`cz version --project`:
     docker compose -f docker/compose.yaml down -v
 
 # ---------------------------------------------------------------------------- #
-#               ------- Kubernetes ------
+#              ------ Kubernetes ------
 # ---------------------------------------------------------------------------- #
 
 # Run application pod in debug mode with pdb
@@ -457,7 +457,7 @@ job-delete:
     kubectl delete job {{ name }}-debug --force --namespace default
 
 # ---------------------------------------------------------------------------- #
-#               ------- Helm ------
+#              ------ Helm ------
 # ---------------------------------------------------------------------------- #
 
 # Run Helm unittest
@@ -466,7 +466,7 @@ helm-test:
     helm unittest -o helm_chart/tests/helm_unittest_results.xml -t JUnit -v helm_chart/values.yaml helm_chart/
 
 # ---------------------------------------------------------------------------- #
-#               ------- Telemetry ------
+#              ------ Telemetry ------
 # ---------------------------------------------------------------------------- #
 # https://opentelemetry.io/
 
@@ -486,7 +486,7 @@ run-telemetry: init-telemetry
     python src/{{ name_snake }}/main.py
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pre-commit Hooks ------
+#              ------ Pre-commit Hooks ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/j178/prek
 
@@ -512,7 +512,7 @@ hook-update:
     git add .pre-commit-config.yaml
 
 # ---------------------------------------------------------------------------- #
-#               ------- Lint ------
+#              ------ Lint ------
 # ---------------------------------------------------------------------------- #
 
 # Lint code with ruff and fix issues
@@ -531,7 +531,7 @@ lint-env:
     varlock load
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pyscn ------
+#              ------ Pyscn ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/ludo-technologies/pyscn
 
@@ -541,7 +541,7 @@ pyscn-run:
     pyscn analyze src/
 
 # ---------------------------------------------------------------------------- #
-#               ------- Dive ------
+#              ------ Dive ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/wagoodman/dive
 
@@ -556,7 +556,7 @@ dive-ci tag_suffix="":
     CI=true dive {{ name }}:{{ image_tag }}{{ tag_suffix }}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Syft ------
+#              ------ Syft ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/anchore/syft
 # just syft
@@ -572,7 +572,7 @@ syft tag_suffix="":
     jq . sboms/{{ name }}.spdx.json > tmp.json && mv -f tmp.json sboms/{{ name }}.spdx.json
 
 # ---------------------------------------------------------------------------- #
-#               ------- Grype ------
+#              ------ Grype ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/anchore/grype
 # just grype
@@ -600,7 +600,7 @@ grype-update:
     grype db update
 
 # ---------------------------------------------------------------------------- #
-#               ------- Trivy ------
+#              ------ Trivy ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/aquasecurity/trivy
 # just trivy
@@ -623,7 +623,7 @@ trivy-clean:
     trivy clean --all
 
 # ---------------------------------------------------------------------------- #
-#               ------- Dockle ------
+#              ------ Dockle ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/goodwithtech/dockle
 # just dockle
@@ -636,7 +636,7 @@ dockle tag_suffix="":
     dockle {{ name }}:{{ image_tag }}{{ tag_suffix }}
 
 # ---------------------------------------------------------------------------- #
-#               ------- Checkov ------
+#              ------ Checkov ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/bridgecrewio/checkov
 
@@ -646,7 +646,7 @@ checkov:
     checkov --config-file checkov.yaml
 
 # ---------------------------------------------------------------------------- #
-#               ------- Renovate ------
+#              ------ Renovate ------
 # ---------------------------------------------------------------------------- #
 # https://github.com/renovatebot/renovate
 
@@ -656,7 +656,7 @@ renovate $LOG_FORMAT="json" $LOG_LEVEL="DEBUG" $RENOVATE_TOKEN="dummy": uv-requi
     RENOVATE_CONFIG_FILE=~/.config/renovate/config.json renovate --dry-run=full --platform=local 2>&1 | jq -Rrn '[inputs | fromjson? | .msg? | strings] as $msgs | ($msgs | map(capture("^Setting allowed version (?<fix>.+) to fix vulnerability (?<id>\\S+) in (?<pkg>\\S+) ")?) | map({key: (.pkg + " " + .id), value: .fix}) | from_entries) as $fixes | $msgs | map(capture("^Vulnerability (?<id>\\S+) affects (?<pkg>\\S+) (?<ver>\\S+)$")?) | unique | sort_by(.pkg, .id)[] | [.pkg, .ver, .id, ($fixes[.pkg + " " + .id] // "no fix available")] | @tsv'
 
 # ---------------------------------------------------------------------------- #
-#               ------- Pull Request ------
+#              ------ Pull Request ------
 # ---------------------------------------------------------------------------- #
 
 # Run different scans prior opening a new pull request

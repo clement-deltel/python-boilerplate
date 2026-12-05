@@ -64,6 +64,7 @@ attrs==25.4.0 ; sys_platform == 'linux' \
     --hash=sha256:adcf7e2a1fb3b36ac48d97835bb6d8ade15b8dcce26aba8bf1d14847b57a3373
     # via
     #   aiohttp
+    #   interrogate
     #   jsonschema
     #   referencing
 bc-detect-secrets==1.4.30 ; sys_platform == 'linux' \
@@ -166,6 +167,7 @@ click==8.1.7 ; sys_platform == 'linux' \
     #   checkov
     #   click-option-group
     #   cloudsplaining
+    #   interrogate
     #   keep
     #   policy-sentry
     #   spdx-tools
@@ -188,6 +190,7 @@ colorama==0.4.6 ; sys_platform == 'linux' \
     #   checkov
     #   commitizen
     #   howdoi
+    #   interrogate
 commitizen==4.19.4 ; sys_platform == 'linux' \
     --hash=sha256:41204ab850519e65ccd13cdfb1e3484a4e17369ed34247e29ef33442dbaa6412 \
     --hash=sha256:8fdab0943d708d64a7b827e773d6eb8829565be491adc8329c4476f5588dfbb5
@@ -350,6 +353,9 @@ importlib-metadata==7.2.1 ; sys_platform == 'linux' \
     --hash=sha256:509ecb2ab77071db5137c655e24ceb3eee66e7bbc6574165d0d114d9fc4bbe68 \
     --hash=sha256:ffef94b0b66046dd8ea2d619b701fe978d9264d38f3998bc4c27ec3b146a87c8
     # via checkov
+interrogate==1.7.0 ; sys_platform == 'linux' \
+    --hash=sha256:a320d6ec644dfd887cc58247a345054fc4d9f981100c45184470068f4b3719b0 \
+    --hash=sha256:b13ff4dd8403369670e2efe684066de9fcb868ad9d7f2b4095d8112142dc9d12
 isort==9.0.2 ; sys_platform == 'linux' \
     --hash=sha256:2a960e4252ac5b00f78adc0f731529e122657ee642e650896b36e1ff83028023 \
     --hash=sha256:6c29deeb39698a8717823b7f75b2ac58c5e8ab8dcf6cf31205a72a6617fb454e \
@@ -658,6 +664,10 @@ psycopg2-binary==2.9.12 ; sys_platform == 'linux' \
     --hash=sha256:a99eaab34a9010f1a086b126de467466620a750634d114d20455f3a824aae033 \
     --hash=sha256:ffdd7dc5463ccd61845ac37b7012d0f35a1548df9febe14f8dd549be4a0bc81e
     # via app-name
+py==1.11.0 ; sys_platform == 'linux' \
+    --hash=sha256:51c75c4126074b472f746a24399ad32f6053d1b34b68d2fa41e558e6f4a98719 \
+    --hash=sha256:607c53218732647dff4acdfcd50cb62615cedf612e72d1724fb1a0cc6405b378
+    # via interrogate
 py-serializable==0.15.0 ; sys_platform == 'linux' \
     --hash=sha256:8fc41457d8ee5f5c5a12f41fd87bf1a4f2ecf9da39fee92059b728e78f320771 \
     --hash=sha256:d3f1201b33420c481aa83f7860c7bf2c2f036ba3ea82b6e15a96696457c36cd2
@@ -946,7 +956,9 @@ spdx-tools==0.8.3 ; sys_platform == 'linux' \
 tabulate==0.9.0 ; sys_platform == 'linux' \
     --hash=sha256:0095b12bf5966de529c0feb1fa08671671b3368eec77d7ef7ab114be2c068b3c \
     --hash=sha256:024ca478df22e9340661486f85298cff5f6dcdba14f3813e8830015b9ed1948f
-    # via checkov
+    # via
+    #   checkov
+    #   interrogate
 termcolor==2.3.0 ; sys_platform == 'linux' \
     --hash=sha256:3afb05607b89aed0ffe25202399ee0867ad4d3cb4180d98aaf8eefa6a5f7d475 \
     --hash=sha256:b5b08f68937f138fe92f6c089b99f1e2da0ae56c52b78bf7075fd95420fd9a5a
@@ -982,20 +994,20 @@ tqdm==4.67.1 ; sys_platform == 'linux' \
     # via
     #   checkov
     #   openai
-ty==1.1.0 ; sys_platform == 'linux' \
-    --hash=sha256:40ff1867ec66b6bf2b1480f28b58b3f2b5bcb26307aefe21c02a7c5d0bcdaf02 \
-    --hash=sha256:4ddf3c706271348da3422cb2c32596a4d776a2926a0958fe3b03b5eaf7d461a4 \
-    --hash=sha256:542afc2c72f7c0ff5659779014a4bbfea6462a99277174296a88a0cb6fd87c07 \
-    --hash=sha256:54f6951191b1018af35638a774b1ebdc508136b5fe921c4d4806a3f5b511e320 \
-    --hash=sha256:5620a101862a790f2c1812a2ab708c5cc360a48d73abbbf34c7b4f5f386aef47 \
-    --hash=sha256:935e91411be9fa3fac2fa2918b4717cc381d524d7a7a000a5b85f553155f990a \
-    --hash=sha256:a55dd2a3707bba996a3e9390b9476e490503bef5a9673c3f5ceadfe08e5c3e58 \
-    --hash=sha256:a6bc9dc190d60e50a92e5b16ba130202afb0ed86f6876ed71c3364360dfc96ee \
-    --hash=sha256:c6e0858d96add9057b2509d445d2514fa80f085e5263e97ac47f8c2f374d2169 \
-    --hash=sha256:cf23b8cad2bf184cedfac0f945077956fc36c7797bca8f560bf8251c36319ac6 \
-    --hash=sha256:d40e412870628ed0c30db26730a35e0034df10cae6e57a91b955fd431217aead \
-    --hash=sha256:dc2238632a36f3abe65195aeb239befc9fad393c90598e667cb99b9ae64d1634 \
-    --hash=sha256:e9b831eabc4d48ae5c2dcd0e4a74adb90c09238978bb4caaa7a76bc7836cad74
+ty==1.2.0 ; sys_platform == 'linux' \
+    --hash=sha256:06ab15e3224999c387abdda4ab45a753695c93cb0f16bf23066388d520441107 \
+    --hash=sha256:0a1b1bf81cb72e13a0138592785b5f4f49d817de8d04a4dd7d9a45320b2303fe \
+    --hash=sha256:19b93adccd4d9eeba3651abbe7cfacfb36b4f9ea2bb82c1a880fe99a8f84d456 \
+    --hash=sha256:27ddf501a2b9489b81a273b746ceff9db3e741dfaa1e6d1328f7c6ceb801038a \
+    --hash=sha256:338c38a9a5a1d67f58d218ffdb1befde846de879379a0904761924dc70459219 \
+    --hash=sha256:608d3c45ef772a201286752446e5123d82c0480acf750beab248470cad36f91a \
+    --hash=sha256:9f9c0cf34f87284cf278048f04427dcdd03e371b266a87b5e4808bc405515958 \
+    --hash=sha256:a7ee7422240d1b93b39777ddd2c6afd82112d3f4f4fcf81eb13ffb562f355a7d \
+    --hash=sha256:d54bf5d1bad6bf31cf4460b3862252d1a25e2a2b3caf161036a103c87da80e80 \
+    --hash=sha256:d61897ac30eb93be3e5bf70a3f51f96a07e0fedfd500a39eae50d578e8a92b16 \
+    --hash=sha256:d94e27c217de3800aa670bd68f6de2d6e8c7089adfcf6dd7d2e107d62f4c205c \
+    --hash=sha256:d9a7c9204a34578420d88afeadfd8f9d8ad2870fac34b7e8c386d43174df44c4 \
+    --hash=sha256:e09ba5bd8b5a60944af110ba77187ee3b4cc1c4cf47e64e97aeeb19ea68727ce
 types-requests==2.33.0.20261030 ; sys_platform == 'linux' \
     --hash=sha256:06cfc2e92399bf46eda78a65cd0e2203d29ebbeede78b4ab0a5922f749ce1492 \
     --hash=sha256:42d75eb02ed0f8220904c8fc08d3129742e7fce42fd5cf706395c8bb4c0ad990

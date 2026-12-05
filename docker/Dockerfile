@@ -44,9 +44,7 @@ WORKDIR /app
 # Install Python before the application for caching
 RUN uv python install ${PYTHON_VERSION} && \
 # Solve CVEs
-# msgpack: GHSA-6v7p-g79w-8964 (HIGH)
 # setuptools: CVE-2025-47273 (HIGH)
-# urllib3: CVE-2026-97687 (HIGH), CVE-2026-97689 (HIGH)
     uv pip uninstall --break-system-packages --system pip
 
 # Install dependencies

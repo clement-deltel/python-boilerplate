@@ -475,10 +475,10 @@ addopts = ["--color=auto", "--durations=5"]
 console_output_style = "progress"
 
 # Logging
-# log_cli = true
-# log_cli_level = "DEBUG"
-# log_cli_format = "%(asctime)-8s [%(levelname)-8s] %(message)s (%(module)s:%(lineno)s)"
-# log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+log_cli = false
+log_cli_level = "DEBUG"
+log_cli_format = "%(asctime)-8s [%(levelname)-8s] %(message)s (%(module)s:%(lineno)s)"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 
 # log_print = false
 # log_level = "DEBUG"
